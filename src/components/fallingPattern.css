@@ -1,0 +1,20 @@
+.falling-pattern {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.falling-pattern__dots {
+  position: absolute;
+  inset: -10% 0;
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.falling-pattern__overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, transparent 0%, var(--espresso-deep) 85%);
+  pointer-events: none;
+}

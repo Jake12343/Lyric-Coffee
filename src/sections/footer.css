@@ -1,0 +1,141 @@
+.footer {
+  background: var(--espresso-deep);
+  border-top: 1px solid rgba(244, 234, 217, 0.08);
+  padding: 90px 0 36px;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 64px;
+  text-align: left;
+  padding-bottom: 56px;
+}
+
+.footer__logo {
+  font-family: var(--serif);
+  font-size: 26px;
+  text-decoration: none;
+  color: var(--cream);
+}
+
+.footer__logo span {
+  color: var(--tan);
+  font-style: italic;
+}
+
+.footer__tagline {
+  margin-top: 18px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 38ch;
+}
+
+.footer__social {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.footer__social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 234, 217, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--cream-soft);
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.footer__social a:hover {
+  border-color: var(--tan);
+  color: var(--tan);
+  background: rgba(201, 168, 120, 0.08);
+}
+
+.footer__columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.footer__column h4 {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+  font-weight: 500;
+  margin-bottom: 22px;
+}
+
+.footer__column ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer__column a {
+  text-decoration: none;
+  font-size: 14.5px;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.footer__column a:hover {
+  color: var(--tan);
+}
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(244, 234, 217, 0.08);
+}
+
+.footer__bottom p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer__legal {
+  display: flex;
+  gap: 24px;
+}
+
+.footer__legal a {
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.footer__legal a:hover {
+  color: var(--tan);
+}
+
+@media (max-width: 760px) {
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .footer__columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

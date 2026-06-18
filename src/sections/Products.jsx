@@ -2,32 +2,40 @@ import { motion, useTransform } from 'motion/react';
 import CoffeeBean from '../components/CoffeeBean';
 import Reveal from '../components/Reveal';
 import { useTilt } from '../hooks/useTilt';
+import { useCart } from '../context/CartContext';
 import './products.css';
 
+// Static product data — in production these load from /api/products
 const products = [
   {
+    id: '6b297b84-7a3d-4c3e-8c43-4dc9cf7ef1cb', // ✅ Valid UUID format
     name: 'Warm December',
     origin: 'Honduras and Colombia',
     notes: 'A bright, easygoing coffee designed for savoring. The crisp, red apple acidity of the Honduran beans dances beautifully with the sweet, caramel undertones of the Colombian roast.',
-    price: '$18.99',
+    price: 18.99,
     roast: 'Medium Roast',
     color: '#c9a878',
+    inventory_count: 50,
   },
   {
+    id: '1d62c943-30ef-4b41-bb8c-695029e2f943', // ✅ Valid UUID format
     name: 'Midnight Cardamom',
-    origin: 'Huila, Colombia',
-    notes: 'Dark Cocoa · Spice · Citrus',
-    price: '$26',
-    roast: 'Medium Roast',
+    origin: 'Nicaragua and Sumatra',
+    notes: 'A bold, intense dark roast that captures a rich and mysterious depth. The heavy body of Sumatran beans blends with the dark, smoky chocolate notes of Nicaragua for a truly striking espresso.',
+    price: 18.99,
+    roast: 'Decaffeinated',
     color: '#b9784f',
+    inventory_count: 50,
   },
   {
+    id: 'f947ba94-118e-49cd-9b7e-cd0bc41d9183', // ✅ Valid UUID format
     name: 'Ember & Oak',
     origin: 'Minas Gerais, Brazil',
     notes: 'Hazelnut · Brown Sugar · Oak',
-    price: '$22',
-    roast: 'Dark Roast',
+    price: 18.99,
+    roast: 'Espresso',
     color: '#3a2a1d',
+    inventory_count: 50,
   },
 ];
 
@@ -80,6 +88,7 @@ export default function Products() {
 function TiltCard({ product: p, index: i }) {
   const { ref, rotateX, rotateY, glareX, glareY, onMouseMove, onMouseLeave } =
     useTilt({ maxAngle: 12, stiffness: 180, damping: 22 });
+  const { addItem } = useCart();
 
   const glareBackground = useTransform(
     [glareX, glareY],
@@ -126,11 +135,11 @@ function TiltCard({ product: p, index: i }) {
         <p className="product-card__notes">{p.notes}</p>
 
         <div className="product-card__footer">
-          <span className="product-card__price">{p.price}</span>
-          <a href="#newsletter" className="product-card__link">
+          <span className="product-card__price">${p.price.toFixed(2)}</span>
+          <button className="product-card__link" onClick={() => addItem(p)}>
             Add to cart
             <span className="product-card__arrow">&rarr;</span>
-          </a>
+          </button>
         </div>
       </div>
     </motion.article>

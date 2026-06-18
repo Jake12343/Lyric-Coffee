@@ -122,3 +122,15 @@
     margin-top: 8px;
   }
 }
+
+
+/* Cart & user icons */
+.navbar__cart { position: relative; background: none; border: none; cursor: pointer; color: inherit; padding: 4px; display: flex; align-items: center; }
+.cart-badge { position: absolute; top: -4px; right: -6px; background: #c8a26b; color: #fff; width: 18px; height: 18px; border-radius: 50%; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.navbar__user { color: inherit; display: flex; align-items: center; padding: 4px; }
+
+/* Global button styles */
+.btn-primary { background: #1a1a1a; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+.btn-primary:hover { opacity: 0.85; }
+.btn-secondary { background: #f5f5f5; color: #1a1a1a; border: 1px solid #ddd; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s; display: inline-block; }
+.btn-secondary:hover { background: #ebebeb; }

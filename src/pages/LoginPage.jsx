@@ -20,7 +20,11 @@ export default function LoginPage() {
       const redirect = params.get('redirect') || (user.is_admin ? '/admin' : '/account');
       navigate(redirect);
     } catch (err) {
-      setError(err.response?.data?.error || 'Login failed');
+      if (!err.response) {
+        setError('Cannot reach the server. Make sure the backend is running (npm run server:dev).');
+      } else {
+        setError(err.response.data?.error || 'Login failed');
+      }
     } finally {
       setLoading(false);
     }

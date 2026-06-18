@@ -14,6 +14,11 @@ import couponRoutes from './routes/coupons.js';
 import adminRoutes from './routes/admin.js';
 import webhookRoutes from './routes/webhook.js';
 
+console.log("--- DIANOSTIC ENV CHECK ---");
+console.log("DB_USER:", process.env.DB_USER || "❌ NOT FOUND");
+console.log("STRIPE_KEY EXISTS?:", process.env.STRIPE_SECRET_KEY ? "✅ YES" : "❌ NO");
+console.log("---------------------------");
+
 const app = express();
 const PORT = process.env.PORT || 3001;
 
@@ -40,3 +45,18 @@ app.use('/api/admin', adminRoutes);
 app.get('/api/health', (req, res) => res.json({ status: 'ok', timestamp: new Date().toISOString() }));
 
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+// Keep the process alive explicitly
+setInterval(() => {}, 1000);
+// Add this right above process.on lines near the bottom
+app.use((err, req, res, next) => {
+  console.error('❌ SERVER ERROR:', err.stack || err.message || err);
+  res.status(500).json({ error: 'Internal Server Error', details: err.message });
+});
+// Add this at the very bottom of server/index.js
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('❌ Unhandled Rejection at:', promise, 'reason:', reason);
+});
+
+process.on('uncaughtException', (error) => {
+  console.error('❌ Uncaught Exception thrown:', error);
+});
